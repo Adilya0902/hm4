@@ -1,18 +1,22 @@
 ﻿using System;
-namespace hm4
+namespace hm4;
+
 class Program
 {
-    static int GetMax(int a, int b)
+    static void Swap(ref int a, ref int b)
     {
-        return a > b ? a : b;
+        int temp = a;
+        a = b;
+        b = temp;
     }
 
     static void Main()
     {
-        Console.WriteLine("Упражнение 5.1");
-        Console.WriteLine("Введите два целых числа:");
+        Console.WriteLine("Упражнение 5.2");
+        Console.WriteLine("Введите два числа для обмена:");
         int a = int.Parse(Console.ReadLine());
         int b = int.Parse(Console.ReadLine());
-        Console.WriteLine(GetMax(a, b));
+        Swap(ref a, ref b);
+        Console.WriteLine(a + " " + b);
     }
 }
