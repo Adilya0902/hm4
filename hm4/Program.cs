@@ -1,36 +1,18 @@
 ﻿using System;
-namespace hm4;
+namespace hm4
 class Program
 {
-    static bool Factorial(int n, out int result)
+    static int Factorial(int n)
     {
-        result = 1;
-        try
-        {
-            checked
-            {
-                for (int i = 1; i <= n; i++)
-                {
-                    result *= i;
-                }
-            }
-            return true;
-        }
-        catch (OverflowException)
-        {
-            result = 0;
-            return false;
-        }
+        if (n == 0 || n == 1) return 1;
+        return n * Factorial(n - 1);
     }
 
     static void Main()
     {
-        Console.WriteLine("Упражнение 5.3");
+        Console.WriteLine("Упражнение 5.4");
         Console.WriteLine("Введите число для вычисления факториала:");
         int n = int.Parse(Console.ReadLine());
-        if (Factorial(n, out int res))
-            Console.WriteLine(res);
-        else
-            Console.WriteLine("Переполнение");
+        Console.WriteLine(Factorial(n));
     }
 }
