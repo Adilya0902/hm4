@@ -1,22 +1,36 @@
 ﻿using System;
 namespace hm4;
-
 class Program
 {
-    static void Swap(ref int a, ref int b)
+    static bool Factorial(int n, out int result)
     {
-        int temp = a;
-        a = b;
-        b = temp;
+        result = 1;
+        try
+        {
+            checked
+            {
+                for (int i = 1; i <= n; i++)
+                {
+                    result *= i;
+                }
+            }
+            return true;
+        }
+        catch (OverflowException)
+        {
+            result = 0;
+            return false;
+        }
     }
 
     static void Main()
     {
-        Console.WriteLine("Упражнение 5.2");
-        Console.WriteLine("Введите два числа для обмена:");
-        int a = int.Parse(Console.ReadLine());
-        int b = int.Parse(Console.ReadLine());
-        Swap(ref a, ref b);
-        Console.WriteLine(a + " " + b);
+        Console.WriteLine("Упражнение 5.3");
+        Console.WriteLine("Введите число для вычисления факториала:");
+        int n = int.Parse(Console.ReadLine());
+        if (Factorial(n, out int res))
+            Console.WriteLine(res);
+        else
+            Console.WriteLine("Переполнение");
     }
 }
