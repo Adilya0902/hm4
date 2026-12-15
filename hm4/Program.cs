@@ -1,18 +1,31 @@
 ﻿using System;
-namespace hm4
+namespace hm4;
 class Program
 {
-    static int Factorial(int n)
+    static int Nod(int a, int b)
     {
-        if (n == 0 || n == 1) return 1;
-        return n * Factorial(n - 1);
+        while (b != 0)
+        {
+            int t = b;
+            b = a % b;
+            a = t;
+        }
+        return a;
+    }
+
+    static int Nod(int a, int b, int c)
+    {
+        return Nod(Nod(a, b), c);
     }
 
     static void Main()
     {
-        Console.WriteLine("Упражнение 5.4");
-        Console.WriteLine("Введите число для вычисления факториала:");
-        int n = int.Parse(Console.ReadLine());
-        Console.WriteLine(Factorial(n));
+        Console.WriteLine("Домашнее задание 5.1");
+        Console.WriteLine("Введите три натуральных числа:");
+        int a = int.Parse(Console.ReadLine());
+        int b = int.Parse(Console.ReadLine());
+        int c = int.Parse(Console.ReadLine());
+        Console.WriteLine(Nod(a, b));
+        Console.WriteLine(Nod(a, b, c));
     }
 }
